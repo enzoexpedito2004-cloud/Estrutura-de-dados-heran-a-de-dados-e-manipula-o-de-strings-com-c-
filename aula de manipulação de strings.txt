@@ -1,0 +1,83 @@
+#include<iostream>
+#include<string>
+using namespace std;
+int main(){
+	//vendo inicio e fim com iterator
+	string nome="Enzo";
+	string::iterator i;
+	string::iterator n;
+	i=nome.begin();
+	n=nome.end()-1;
+	cout<<*i<<"-"<<*n<<"\n";
+	cout<<nome.size()<<"\n";
+	cout<<nome.capacity()<<"\n";
+	nome.resize(3);
+	nome.shrink_to_fit();
+	cout<<nome<<"\n";
+	cout<<nome.size()<<"\n";
+	// O at retorna a letra que esteja na posição pedida
+	cout<<nome.at(2)<<"\n";
+	// O append adiciona novas string 
+	nome.append("Expedito");
+	cout<<nome<<"\n";
+	// O pop_back tira uma string
+	nome.pop_back();
+	cout<<nome<<"\n";
+	// insert inseri um caractor antes da posição , exemplo assegui veja que adicionou um "-" 
+	nome.insert(3,"-");
+	cout<<nome<<"\n";
+	// erase  deleta uma quantidade de letras apos  a posição pedida
+	//No exemplo abaixo podemos ver que duas posições sumiram apos a posição 5
+	nome.erase(5,2);
+	cout<<nome<<"\n";
+	// Replace subistitui uma parte da string por outra
+	string nome2="Lacerda";
+	nome.replace(3,8,nome2);
+	cout<<nome<<"\n";
+	//swap troca as string entre as variaveis
+	nome.swap(nome2);
+	cout<<nome<<"\n";
+	cout<<nome2<<"\n";
+	//find encontra o valor mencionado e fala a sua posição
+	//se o valor não existir na string ele retorna um numero meximo do size t
+	size_t encontre=nome2.find("z");
+	cout<<encontre<<"\n";
+	//string::npos representa o numero maximo de strings
+	if(encontre!=string::npos){
+		cout<<"encontrado"<<"\n";
+	}
+	else{
+		cout<<"não encontramos"<<"\n";
+	}
+	//testando iniciais de string
+	if(nome2[0]=='e' or nome2[0]=='E'){
+		cout<<"seu nome comeca com a letra 'e'"<<"\n";
+	}
+	else{
+		cout<<"não tem e no seu nome"<<"\n";
+	}
+	//substr serve para pegar uma parte de uma string
+	//coloca a posição do primeiro valor e coloca a quantidade de espaço 
+	//como no exemplo abaixo "Expedito" começa na posição 5 e tem 8 letras
+	string n1="Enzo Expedito";
+	string n2;
+	n2=n1.substr(5,8);
+	cout<<n2<<"\n";
+	//compare simplesmente compara string com string para ver se são iguais
+	// no exemplo abaixo deu diferente ,porque o c no n3 é maiusculo e n4 é minuscolo
+	string n3="Carol";
+	string n4="carol";
+	if(n3.compare(n4)==0){
+		cout<<"são iguais"<<"\n";
+	} 
+	else{
+		cout<<"diferentes"<<"\n";
+	}
+	// stoi() converte numeros string em numeros inteiros
+	string n5="10";
+	int n6=10;
+	int soma;
+	soma=n6+stoi(n5);
+	cout<<soma;
+	return 0;
+}
